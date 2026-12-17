@@ -3,7 +3,7 @@ export default {
   content: ['./index.html', './src/**/*.{js,css}'],
   theme: {
     extend: {
-      colors: { navy: '#0B2545', teal: '#2FB5BF', sky: '#E8F4FB', mint: '#D5F3E7' },
+      colors: { navy: '#161616', teal: '#D93A14', sky: '#151515', mint: '#2a120a' },
       fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] },
     },
   },

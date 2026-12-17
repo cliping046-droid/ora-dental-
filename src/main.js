@@ -15,11 +15,11 @@ const S=[["stethoscope","Dental Checkups & Consultation","Thorough examination a
 ["eye-off","Invisible Braces","Discreet teeth straightening with clear, comfortable options."]];
 const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
 document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(GREET));
-sg.innerHTML=S.map(([i,t,d])=>`<button class="svc text-left bg-white rounded-3xl p-6 shadow-sm" aria-expanded="false"><span class="ic w-12 h-12 rounded-2xl bg-mint grid place-items-center text-navy"><i data-lucide="${i}"></i></span><h3 class="mt-4 font-extrabold">${t}</h3><p class="mt-2 text-sm opacity-80">${d}</p><span class="more mt-3 text-sm font-bold text-mint">Ask about this at your visit or book below.</span></button>`).join("");
+sg.innerHTML=S.map(([i,t,d])=>`<button class="svc text-left bg-[#1b1b1b] border border-white/10 rounded-3xl p-6 shadow-sm" aria-expanded="false"><span class="ic w-12 h-12 rounded-2xl bg-white/10 grid place-items-center text-white"><i data-lucide="${i}"></i></span><h3 class="mt-4 font-extrabold">${t}</h3><p class="mt-2 text-sm opacity-80">${d}</p><span class="more mt-3 text-sm font-bold">Ask about this at your visit or book below.</span></button>`).join("");
 sg.querySelectorAll(".svc").forEach(b=>b.onclick=()=>{const o=b.getAttribute("aria-expanded")=="true";sg.querySelectorAll(".svc").forEach(x=>x.setAttribute("aria-expanded","false"));b.setAttribute("aria-expanded",String(!o))});
 fs.innerHTML=S.map(s=>`<li><a href="#services">${s[1]}</a></li>`).join("");
 f.service.innerHTML='<option value="">Select…</option>'+S.map(s=>`<option>${s[1]}</option>`).join("")+"<option>Other / Not sure</option>";
-hrs.innerHTML=HOURS.map(([d,h])=>`<li class="flex justify-between gap-4 bg-white rounded-xl px-4 py-3"><span class="font-bold">${d}</span><span class="text-right">${h}</span></li>`).join("");
+hrs.innerHTML=HOURS.map(([d,h])=>`<li class="flex justify-between gap-4 bg-white/10 rounded-xl px-4 py-3"><span class="font-bold">${d}</span><span class="text-right">${h}</span></li>`).join("");
 yr.textContent=new Date().getFullYear();
 mb.onclick=()=>{const h=mm.classList.toggle("hidden");mb.setAttribute("aria-expanded",String(!h))};mm.onclick=e=>{if(e.target.tagName=="A"){mm.classList.add("hidden");mb.setAttribute("aria-expanded","false")}};
 f.date.min=new Date().toISOString().split("T")[0];
@@ -34,7 +34,7 @@ f.onsubmit=e=>{e.preventDefault();let ok=true;
  const ok_=document.getElementById("ok");ok_.classList.remove("hidden");window.open(wa(m),"_blank","noopener")};
 const R=[{q:"Dr Zahid shb is skilled, kind and professional. My wife got a smooth and painless tooth filling. Highly recommended.",a:"Owais Ajmal"}];
 const H=["Skilled dentist","Cooperative staff","Cleanliness","Good results"];
-hl.className="mt-5 flex flex-wrap justify-center gap-2";hl.innerHTML=H.map(h=>`<span class="bg-mint rounded-full px-4 py-1.5 text-sm font-bold">${h}</span>`).join("");
+hl.className="mt-5 flex flex-wrap justify-center gap-2";hl.innerHTML=H.map(h=>`<span class="bg-white/10 rounded-full px-4 py-1.5 text-sm font-bold">${h}</span>`).join("");
 /* Slider: add more verified reviews to R; rotates automatically when more than one */
 let ri=0;if(R.length>1)setInterval(()=>{ri=(ri+1)%R.length;sl.querySelector("blockquote").textContent="“"+R[ri].q+"”";sl.querySelector("p").firstChild.textContent=R[ri].a+" "},6000);
 try{lucide.createIcons()}catch(e){}
